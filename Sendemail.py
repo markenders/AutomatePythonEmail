@@ -1,7 +1,8 @@
 from email.message import EmailMessage
 from email.utils import formataddr
 from dotenv import load_dotenv
-from datetime import date
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from Quotes import quotes
 import ssl
 import smtplib
@@ -14,10 +15,9 @@ load_dotenv()
 email_sender = 'themarkenders@gmail.com'
 email_password = os.getenv('SOME_SECRET')
 
-# get today's date
-today = date.today()
-# get day name in english
-date = today.strftime("%B %d, %Y")
+# get today's date in Central Time
+today = datetime.now(ZoneInfo("America/Chicago"))
+formatted_date = today.strftime("%B %d, %Y")
 
 # get index from quotecounter
 
@@ -56,7 +56,7 @@ def send_email(Name, email_receiver):
         Name = defaultName[random.randint(0, len(defaultName)-1)]
 
     # Set the subject and body of the email
-    em['Subject'] = 'Good morning! For ' + date
+    em['Subject'] = 'Good morning! For ' + formatted_date
 
     em.set_content(
         f"""\
