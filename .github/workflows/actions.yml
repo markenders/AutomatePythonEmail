@@ -3,7 +3,7 @@ name: run main.py
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 9 * * *" # 03:00 AM CST because GitHub Actions is slow
+    - cron: "0 12 * * *" # 06:00 AM CST -> ~6:00 AM–12:00 PM CST with typical GitHub delay
 
 jobs:
   build:
